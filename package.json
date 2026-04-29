@@ -1,0 +1,30 @@
+{
+  "name": "ai-pass-processor",
+  "version": "0.1.0",
+  "description": "Mirrors n8n Workflow B: runs 4 Gemini passes (A/B/D/E) on staged scrape rows, fans them out into Ideas / Deep Dives / Top Ideas / Summary sheet tabs, posts a Notion page, and notifies via Telegram.",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "start:once": "node dist/index.js --once",
+    "dev": "tsx src/index.ts",
+    "dev:once": "tsx src/index.ts --once",
+    "lint": "tsc --noEmit"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@google-cloud/vertexai": "^1.9.0",
+    "@notionhq/client": "^2.2.15",
+    "apify-client": "^2.10.0",
+    "dotenv": "^16.4.5",
+    "googleapis": "^144.0.0",
+    "node-cron": "^3.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.5",
+    "@types/node-cron": "^3.0.11",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.3"
+  }
+}
